@@ -32,8 +32,8 @@
     ]);
 
 
-    rmcprofile = pkgs.buildFHSEnv {
-      name = "rmcprofile";
+    rmcprofile-shell = pkgs.buildFHSEnv {
+      name = "rmcprofile-shell";
       targetPkgs = p: with p; [
         fish
         libx11 zlib
@@ -63,7 +63,7 @@
   in
   {
     packages.${system} = {
-      default = rmcprofile;
+      default = rmcprofile-shell;
     };
   };
 }
